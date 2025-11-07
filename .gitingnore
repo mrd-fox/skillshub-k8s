@@ -1,0 +1,7 @@
+**/secret.yaml
+**/secrets.yaml
+**/*.secret.yaml
+**/*.secret.*
+*.log
+*.tmp
+.env

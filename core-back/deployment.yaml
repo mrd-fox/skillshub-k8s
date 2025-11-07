@@ -1,0 +1,52 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: skillshub-core-back
+  namespace: skillshub-demo
+  labels:
+    app: skillshub-core-back
+spec:
+  replicas: 1  # Number of Pod replicas to run (can scale later)
+  selector:
+    matchLabels:
+      app: skillshub-core-back
+  template:
+    metadata:
+      labels:
+        app: skillshub-core-back
+    spec:
+      containers:
+        - name: skillshub-core-back
+          image: longwater1234/skillshub-core-back:1.0.0  # Replace with your actual image name and version
+          imagePullPolicy: IfNotPresent  # Use local cache if available
+          ports:
+            - containerPort: 8080  # Default port for Spring Boot
+          envFrom:
+            # Import environment variables from ConfigMap (non-sensitive)
+            - configMapRef:
+                name: core-back-config
+            # Import environment variables from Secret (sensitive credentials)
+            - secretRef:
+                name: core-back-secrets
+          resources:
+            # Recommended: define resource requests and limits
+            requests:
+              cpu: "250m"
+              memory: "512Mi"
+            limits:
+              cpu: "500m"
+              memory: "1024Mi"
+          livenessProbe:
+            # Check if the app is alive (Spring Boot /actuator/health)
+            httpGet:
+              path: /actuator/health
+              port: 8080
+            initialDelaySeconds: 30
+            periodSeconds: 20
+          readinessProbe:
+            # Check if the app is ready to receive traffic
+            httpGet:
+              path: /actuator/health
+              port: 8080
+            initialDelaySeconds: 10
+            periodSeconds: 15

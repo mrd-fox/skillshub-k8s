@@ -1,0 +1,31 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: core-back-config
+  namespace: skillshub-demo
+data:
+  # Spring profile for Kubernetes environment
+  SPRING_PROFILES_ACTIVE: "k8s"
+
+  # Application port
+  SERVER_PORT: "8080"
+
+  # Database connection
+  DATABASE_URL: "jdbc:postgresql://postgres-course.skillshub-demo.svc.cluster.local:5432/course"
+  DATABASE_DRIVER: "org.postgresql.Driver"
+
+  # Keycloak integration
+  KEYCLOAK_URL: "http://keycloak.skillshub-demo.svc.cluster.local:8080"
+  KEYCLOAK_REALM: "skillshub"
+  KEYCLOAK_CLIENT_ID: "gateway-service"
+
+  # RabbitMQ message broker
+  RABBITMQ_URL: "amqp://rabbitmq.skillshub-demo.svc.cluster.local:5672"
+
+  # MinIO file storage
+  MINIO_URL: "http://minio.skillshub-demo.svc.cluster.local:9000"
+  MINIO_BUCKET: "skillshub"
+
+  # Logging & monitoring
+  LOGGING_LEVEL_ROOT: "INFO"
+  MANAGEMENT_ENDPOINTS_WEB_EXPOSURE_INCLUDE: "health,info"
